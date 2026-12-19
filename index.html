@@ -1,1421 +1,383 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raphael Omotosho — Software Engineer & Systems Architect</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --void: #050505;
-            --ink: #0a0a0a;
-            --surface: #111111;
-            --elevated: #1a1a1a;
-            --white: #ffffff;
-            --gray: #a0a0a0;
-            --muted: #444444;
-            --red: #ef4444;
-            --red-dim: rgba(239, 68, 68, 0.1);
-            --gold: #f59e0b;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            background: var(--void);
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--void);
-            color: var(--white);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Premium noise texture */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.025;
-            z-index: -1;
-            pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(5, 5, 5, 0.95);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--surface);
-            z-index: 100;
-            padding: 0 5%;
-        }
-
-        .nav-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 80px;
-        }
-
-        .logo {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--white);
-            text-decoration: none;
-            letter-spacing: -0.02em;
-        }
-
-        .logo span {
-            color: var(--red);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 3rem;
-            list-style: none;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--gray);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: color 0.3s;
-            position: relative;
-        }
-
-        .nav-links a:hover {
-            color: var(--white);
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -6px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--red);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .resume-btn {
-            background: var(--red);
-            color: var(--white);
-            padding: 0.6rem 1.2rem;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s;
-            border: 1px solid var(--red);
-        }
-
-        .resume-btn:hover {
-            background: transparent;
-            color: var(--red);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding: 120px 5% 80px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            right: 0;
-            width: 60%;
-            height: 100%;
-            background: radial-gradient(circle at 70% 50%, rgba(239, 68, 68, 0.08) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        .hero-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            width: 100%;
-            display: grid;
-            grid-template-columns: 1.3fr 1fr;
-            gap: 6rem;
-            align-items: center;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--gold);
-            margin-bottom: 2rem;
-            padding: 0.5rem 1rem;
-            border: 1px solid var(--surface);
-            border-radius: 4px;
-            background: var(--ink);
-        }
-
-        .hero-badge::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--gold);
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        .hero-title {
-            font-size: clamp(2.8rem, 5vw, 5rem);
-            font-weight: 800;
-            line-height: 1.05;
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.03em;
-        }
-
-        .hero-title .line {
-            display: block;
-        }
-
-        .hero-title .accent {
-            color: var(--red);
-            text-shadow: 0 0 60px rgba(239, 68, 68, 0.3);
-        }
-
-        .hero-subtitle {
-            font-size: 1.2rem;
-            color: var(--gray);
-            max-width: 600px;
-            line-height: 1.8;
-            margin-bottom: 2.5rem;
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 3rem;
-            margin-bottom: 3rem;
-            padding: 1.5rem 0;
-            border-top: 1px solid var(--surface);
-            border-bottom: 1px solid var(--surface);
-        }
-
-        .stat {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .stat-value {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--white);
-        }
-
-        .stat-label {
-            font-size: 0.75rem;
-            color: var(--gray);
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-top: 0.25rem;
-        }
-
-        .hero-cta {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-        }
-
-        .btn-primary {
-            background: var(--white);
-            color: var(--void);
-            padding: 1rem 2.5rem;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-            border: 1px solid var(--white);
-        }
-
-        .btn-primary:hover {
-            background: transparent;
-            color: var(--white);
-            box-shadow: 0 0 40px rgba(239, 68, 68, 0.2);
-        }
-
-        .btn-secondary {
-            color: var(--gray);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: color 0.3s;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .btn-secondary:hover {
-            color: var(--red);
-        }
-
-        /* Hero Visual — Architecture Diagram */
-        .hero-visual {
-            position: relative;
-            height: 500px;
-        }
-
-        .architecture-diagram {
-            width: 100%;
-            height: 100%;
-            position: relative;
-        }
-
-        .arch-node {
-            position: absolute;
-            background: var(--surface);
-            border: 1px solid var(--muted);
-            border-radius: 8px;
-            padding: 1rem 1.5rem;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            transition: all 0.3s;
-        }
-
-        .arch-node:hover {
-            border-color: var(--red);
-            box-shadow: 0 0 20px rgba(239, 68, 68, 0.1);
-        }
-
-        .arch-node.central {
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: var(--red-dim);
-            border-color: var(--red);
-            font-weight: 600;
-        }
-
-        .arch-node:nth-child(2) { top: 10%; left: 20%; }
-        .arch-node:nth-child(3) { top: 10%; right: 20%; }
-        .arch-node:nth-child(4) { bottom: 20%; left: 10%; }
-        .arch-node:nth-child(5) { bottom: 20%; right: 10%; }
-        .arch-node:nth-child(6) { top: 40%; left: 5%; }
-        .arch-node:nth-child(7) { top: 40%; right: 5%; }
-
-        .connection {
-            position: absolute;
-            background: var(--muted);
-            opacity: 0.3;
-        }
-
-        /* Section Styling */
-        section {
-            padding: 100px 5%;
-        }
-
-        .section-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: end;
-            margin-bottom: 4rem;
-            border-bottom: 1px solid var(--surface);
-            padding-bottom: 2rem;
-        }
-
-        .section-title {
-            font-size: 2.2rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-        }
-
-        .section-title span {
-            color: var(--red);
-        }
-
-        .section-meta {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--gray);
-        }
-
-        /* About Section */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 5rem;
-        }
-
-        .about-sidebar {
-            position: sticky;
-            top: 120px;
-            height: fit-content;
-        }
-
-        .profile-card {
-            background: var(--surface);
-            border: 1px solid var(--elevated);
-            border-radius: 12px;
-            padding: 2.5rem;
-            text-align: center;
-        }
-
-        .profile-avatar {
-            width: 120px;
-            height: 120px;
-            background: linear-gradient(135deg, var(--surface), var(--elevated));
-            border-radius: 50%;
-            margin: 0 auto 1.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            border: 3px solid var(--elevated);
-            box-shadow: 0 0 40px rgba(239, 68, 68, 0.1);
-        }
-
-        .profile-name {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 0.25rem;
-        }
-
-        .profile-role {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--red);
-            margin-bottom: 1.5rem;
-            font-weight: 500;
-        }
-
-        .profile-contact {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .profile-contact a {
-            color: var(--gray);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.3s;
-        }
-
-        .profile-contact a:hover {
-            color: var(--white);
-        }
-
-        .profile-links {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-        }
-
-        .profile-links a {
-            width: 40px;
-            height: 40px;
-            border: 1px solid var(--elevated);
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--gray);
-            text-decoration: none;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            transition: all 0.3s;
-        }
-
-        .profile-links a:hover {
-            border-color: var(--red);
-            color: var(--red);
-            background: var(--red-dim);
-        }
-
-        .about-content h3 {
-            font-size: 1.6rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            color: var(--white);
-            line-height: 1.4;
-        }
-
-        .about-content p {
-            font-size: 1.1rem;
-            color: var(--gray);
-            line-height: 1.9;
-            margin-bottom: 1.5rem;
-        }
-
-        .about-content em {
-            color: var(--white);
-            font-style: normal;
-            font-weight: 500;
-        }
-
-        /* Skills — Enterprise Stacked */
-        .skills-container {
-            margin-top: 3rem;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .skill-tier {
-            background: var(--surface);
-            border: 1px solid var(--elevated);
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        .skill-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.25rem 1.5rem;
-            background: var(--ink);
-            border-bottom: 1px solid var(--elevated);
-        }
-
-        .skill-title-group {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .skill-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--red-dim);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-        }
-
-        .skill-title {
-            font-size: 1rem;
-            font-weight: 600;
-        }
-
-        .skill-subtitle {
-            font-size: 0.75rem;
-            color: var(--gray);
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .skill-level {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--red);
-            padding: 0.4rem 0.8rem;
-            border: 1px solid var(--elevated);
-            border-radius: 4px;
-        }
-
-        .skill-body {
-            padding: 1.5rem;
-        }
-
-        .skill-category {
-            margin-bottom: 1.5rem;
-        }
-
-        .skill-category:last-child {
-            margin-bottom: 0;
-        }
-
-        .skill-cat-title {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--gray);
-            margin-bottom: 0.75rem;
-            font-weight: 600;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-        }
-
-        .skill-tag {
-            background: var(--ink);
-            border: 1px solid var(--elevated);
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            color: var(--white);
-            transition: all 0.3s;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .skill-tag:hover {
-            border-color: var(--red);
-            color: var(--red);
-            transform: translateY(-2px);
-        }
-
-        .skill-tag.enterprise {
-            background: rgba(245, 158, 11, 0.1);
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-
-        .skill-tag.enterprise:hover {
-            background: var(--gold);
-            color: var(--void);
-        }
-
-        /* Currently Learning */
-        .learning-tier {
-            background: linear-gradient(135deg, var(--surface), var(--ink));
-            border: 1px dashed var(--muted);
-        }
-
-        .learning-tier .skill-header {
-            background: transparent;
-        }
-
-        .learning-tier .skill-icon {
-            background: rgba(245, 158, 11, 0.1);
-        }
-
-        /* Projects — Enterprise Focus */
-        .projects {
-            background: var(--ink);
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: var(--surface);
-            border: 1px solid var(--elevated);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.4s ease;
-            cursor: pointer;
-        }
-
-        .project-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--red);
-            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
-        }
-
-        .project-header {
-            padding: 1.5rem;
-            border-bottom: 1px solid var(--elevated);
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-        }
-
-        .project-type {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--red);
-            padding: 0.4rem 0.8rem;
-            background: var(--red-dim);
-            border-radius: 4px;
-        }
-
-        .project-year {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--gray);
-        }
-
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .project-title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 0.75rem;
-            color: var(--white);
-        }
-
-        .project-desc {
-            font-size: 0.95rem;
-            color: var(--gray);
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
-        }
-
-        .project-impact {
-            display: flex;
-            gap: 2rem;
-            margin-bottom: 1.5rem;
-            padding: 1rem;
-            background: var(--ink);
-            border-radius: 6px;
-        }
-
-        .impact-item {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .impact-value {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--white);
-        }
-
-        .impact-label {
-            font-size: 0.7rem;
-            color: var(--gray);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .tech-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--gray);
-            padding: 0.3rem 0.6rem;
-            border: 1px solid var(--elevated);
-            border-radius: 4px;
-        }
-
-        /* Contact Section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6rem;
-            align-items: center;
-        }
-
-        .contact-info h2 {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
-        }
-
-        .contact-info h2 span {
-            color: var(--red);
-        }
-
-        .contact-info > p {
-            font-size: 1.15rem;
-            color: var(--gray);
-            margin-bottom: 2rem;
-            line-height: 1.8;
-            max-width: 500px;
-        }
-
-        .contact-email {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.3rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .contact-email a {
-            color: var(--white);
-            text-decoration: none;
-            border-bottom: 2px solid var(--red);
-            padding-bottom: 0.25rem;
-            transition: all 0.3s;
-        }
-
-        .contact-email a:hover {
-            color: var(--red);
-        }
-
-        .contact-actions {
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        .contact-btn {
-            padding: 1rem 2rem;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .contact-btn.primary {
-            background: var(--red);
-            color: var(--white);
-            border: 1px solid var(--red);
-        }
-
-        .contact-btn.primary:hover {
-            background: transparent;
-        }
-
-        .contact-btn.secondary {
-            background: var(--surface);
-            color: var(--white);
-            border: 1px solid var(--elevated);
-        }
-
-        .contact-btn.secondary:hover {
-            border-color: var(--red);
-        }
-
-        .contact-visual {
-            height: 400px;
-            background: var(--surface);
-            border: 1px solid var(--elevated);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .contact-visual::before {
-            content: '';
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            border: 2px solid var(--red);
-            border-radius: 50%;
-            opacity: 0.2;
-            animation: pulse-ring 4s ease-out infinite;
-        }
-
-        @keyframes pulse-ring {
-            0% { transform: scale(0.8); opacity: 0.2; }
-            100% { transform: scale(1.3); opacity: 0; }
-        }
-
-        .contact-visual::after {
-            content: '→';
-            font-size: 5rem;
-            color: var(--red);
-            opacity: 0.3;
-            font-weight: 300;
-        }
-
-        /* Footer */
-        footer {
-            padding: 3rem 5%;
-            border-top: 1px solid var(--surface);
-        }
-
-        .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .footer-links a {
-            color: var(--gray);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .footer-links a:hover {
-            color: var(--red);
-        }
-
-        /* Mobile */
-        @media (max-width: 968px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero-container {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-
-            .hero-visual {
-                height: 350px;
-                order: -1;
-            }
-
-            .arch-node:nth-child(6), .arch-node:nth-child(7) {
-                display: none;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .about-sidebar {
-                position: static;
-            }
-
-            .skills-container {
-                gap: 1rem;
-            }
-
-            .project-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .contact-grid {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-
-            .section-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
-            }
-
-            .hero-stats {
-                gap: 2rem;
-            }
-
-            .footer-content {
-                flex-direction: column;
-                gap: 1.5rem;
-                text-align: center;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raphael Omotosho — Software Engineer · Systems Design · Solutions Architecture</title>
+  <meta name="description" content="Raphael Omotosho — software engineer, systems designer and solutions architect. An interactive CLI-style portfolio with live architecture diagrams and every project from github.com/romotosho10." />
+  <meta name="theme-color" content="#060809" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060809'/%3E%3Ctext x='10' y='43' font-family='monospace' font-size='34' font-weight='700' fill='%234df0a5'%3E%3E%3C/text%3E%3Crect x='36' y='20' width='18' height='30' fill='%23ff5a4f'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <nav>
-        <div class="nav-container">
-            <a href="#" class="logo">raphael<span>.dev</span></a>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#expertise">Expertise</a></li>
-                <li><a href="#work">Work</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="resume.pdf" class="resume-btn" download>↓ Resume</a></li>
-            </ul>
-        </div>
+  <a class="skip" href="#about">Skip to content</a>
+
+  <!-- Boot sequence -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-inner">
+      <pre id="bootLog"></pre>
+      <div class="boot-hint">click or press any key to skip</div>
+    </div>
+  </div>
+
+  <!-- Background canvas -->
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="raphael@omotosho home">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text">raphael<span class="at">@</span>omotosho<span class="tilde">:~$</span></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about" data-nav="about"><span class="nav-tilde">~/</span>about</a>
+      <a href="#stack" data-nav="stack"><span class="nav-tilde">~/</span>stack</a>
+      <a href="#repos" data-nav="repos"><span class="nav-tilde">~/</span>repos</a>
+      <a href="#design" data-nav="design"><span class="nav-tilde">~/</span>design</a>
+      <a href="#contact" data-nav="contact"><span class="nav-tilde">~/</span>contact</a>
     </nav>
+    <div class="top-actions">
+      <button class="kbd-btn" id="openPalette" type="button" title="Open command palette" aria-label="Open command palette">
+        <span class="kbd-hide-sm">command</span> <kbd>⌘K</kbd>
+      </button>
+      <button class="icon-btn" id="themeToggle" type="button" title="Toggle theme" aria-label="Toggle color theme">
+        <span class="theme-dark">◐</span><span class="theme-paper">◑</span>
+      </button>
+    </div>
+  </header>
 
-    <section class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <div class="hero-badge">Available for Opportunities</div>
-                <h1 class="hero-title">
-                    <span class="line">Systems <span class="accent">Architect</span></span>
-                    <span class="line">& Software <span class="accent">Engineer</span></span>
-                </h1>
-                <p class="hero-subtitle">
-                    I design and build enterprise-grade infrastructure that scales. From distributed systems to core platform engineering, I turn complex technical challenges into reliable, high-performance solutions.
-                </p>
-                <div class="hero-stats">
-                    <div class="stat">
-                        <span class="stat-value">99.9%</span>
-                        <span class="stat-label">Uptime Target</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value">50ms</span>
-                        <span class="stat-label">API Latency</span>
-                    </div>
-                    <div class="stat">
-                        <span class="stat-value">10M+</span>
-                        <span class="stat-label">Requests/Day</span>
-                    </div>
-                </div>
-                <div class="hero-cta">
-                    <a href="#work" class="btn-primary">View Case Studies</a>
-                    <a href="#contact" class="btn-secondary">
-                        [ schedule_call ]
-                    </a>
-                </div>
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-status reveal">
+            <span class="pulse-dot"></span> SYSTEM ONLINE
+            <span class="sep">/</span> OPEN TO OPPORTUNITIES
+            <span class="sep">/</span> <span id="clock">--:--:--</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line reveal">Raphael</span>
+            <span class="line reveal accent">Omotosho<span class="caret-block" aria-hidden="true"></span></span>
+          </h1>
+
+          <p class="hero-role reveal">
+            <span class="prompt-glyph">&gt;</span> I am a
+            <span class="type-wrap"><span id="roleType" class="type-text"></span><span class="caret" aria-hidden="true"></span></span>
+          </p>
+
+          <p class="hero-lede reveal">
+            I design and build software end to end — from the data model and the queue
+            to the interface and the deploy. I architect solutions so nobody gets
+            paged at 3 AM.
+          </p>
+
+          <!-- Hero interactive terminal -->
+          <div class="term hero-term reveal" id="heroTerm">
+            <div class="term-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-title">visitor@raphael — interactive shell</span>
+              <span class="term-tag">try me</span>
             </div>
-            <div class="hero-visual">
-                <div class="architecture-diagram">
-                    <div class="arch-node central">Core Platform</div>
-                    <div class="arch-node">Load Balancer</div>
-                    <div class="arch-node">API Gateway</div>
-                    <div class="arch-node">Database Cluster</div>
-                    <div class="arch-node">Cache Layer</div>
-                    <div class="arch-node">Message Queue</div>
-                    <div class="arch-node">Monitoring</div>
-                </div>
+            <div class="term-body" id="heroOut" role="log" aria-live="polite" aria-label="Terminal output"></div>
+            <form class="term-form" id="heroForm" autocomplete="off" spellcheck="false">
+              <span class="prompt">visitor@raphael<span class="psep">:~$</span></span>
+              <input id="heroInput" type="text" name="command" autocomplete="off" autocapitalize="off" spellcheck="false"
+                     aria-label="Type a command. Type help to see the list." placeholder="type a command… (help)" />
+            </form>
+            <div class="term-chips" id="heroChips" aria-label="Quick commands">
+              <button type="button" data-cmd="help">help</button>
+              <button type="button" data-cmd="ls repos">ls repos</button>
+              <button type="button" data-cmd="open lid">open lid</button>
+              <button type="button" data-cmd="whoami">whoami</button>
+              <button type="button" data-cmd="sudo hire-me">sudo hire-me</button>
             </div>
+          </div>
+
+          <div class="hero-cta reveal">
+            <a class="btn btn-primary" href="#repos">Explore the repos <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#design">How I design systems</a>
+          </div>
         </div>
+
+        <div class="hero-right reveal">
+          <div class="console-card">
+            <div class="console-head">
+              <span class="console-title"><span class="pulse-dot mint"></span> system graph</span>
+              <span class="console-sub">live simulation</span>
+            </div>
+            <div class="graph-wrap">
+              <svg id="heroGraph" viewBox="0 0 640 500" role="img" aria-label="Animated graph of technologies orbiting a core labelled raphael systems"></svg>
+            </div>
+            <div class="console-feed">
+              <div class="feed-head"><span>feed</span><span class="feed-live">● streaming</span></div>
+              <div class="feed-lines" id="feedLines" aria-hidden="true"></div>
+            </div>
+            <div class="console-stats">
+              <div><span class="cs-val" id="statRepos">10</span><span class="cs-label">owned repos</span></div>
+              <div><span class="cs-val" id="statCommits">138</span><span class="cs-label">commits</span></div>
+              <div><span class="cs-val">8,450</span><span class="cs-label">evt/s tested</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span>scroll</span><span class="scroll-line"></span>
+      </div>
     </section>
 
-    <section id="about">
-        <div class="section-container">
-            <div class="section-header">
-                <h2 class="section-title">About <span>/</span> Profile</h2>
-                <span class="section-meta">Enterprise Architecture • System Design</span>
-            </div>
-            <div class="about-grid">
-                <aside class="about-sidebar">
-                    <div class="profile-card">
-                        <div class="profile-avatar">👨‍💻</div>
-                        <div class="profile-name">Raphael Omotosho</div>
-                        <div class="profile-role">Systems Architect</div>
-                        <div class="profile-contact">
-                            <a href="mailto:romotosho10@gmail.com">romotosho10@gmail.com</a>
-                            <a href="#">github.com/raphael</a>
-                        </div>
-                        <div class="profile-links">
-                            <a href="#" title="GitHub">GH</a>
-                            <a href="#" title="Twitter">X</a>
-                            <a href="resume.pdf" title="Resume" download>CV</a>
-                        </div>
-                    </div>
-                </aside>
-                <div class="about-content">
-                    <h3>Engineering for scale, designing for resilience.</h3>
-                    <p>
-                        I'm a software engineer specializing in <em>enterprise architecture</em> and <em>distributed systems</em>. My expertise spans the full stack — from low-level system administration to high-level platform design — with a focus on building infrastructure that organizations can bet their business on.
-                    </p>
-                    <p>
-                        I've designed systems handling <em>millions of daily requests</em>, implemented <em>zero-downtime deployments</em>, and architected <em>fault-tolerant platforms</em> that maintain 99.9% availability. My approach combines deep technical knowledge with strategic thinking about business requirements, cost optimization, and long-term maintainability.
-                    </p>
-                    <p>
-                        Currently completing advanced coursework in <em>cloud-native architecture</em> while consulting on platform engineering projects. Seeking opportunities to lead technical infrastructure for high-growth organizations.
-                    </p>
-                </div>
-            </div>
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-cmd">$ cat about.md</span>
+          <h2>Engineer by training.<br /><em>Architect</em> by obsession.</h2>
+          <p class="sec-sub">
+            Software engineering student who stays up too late thinking about systems.
+            I like the unglamorous parts: failure modes, retries, schemas, and the
+            quiet moment when a pipeline runs clean.
+          </p>
         </div>
+
+        <div class="about-grid">
+          <div class="term reveal">
+            <div class="term-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-title">profile.json</span>
+            </div>
+            <pre class="code-json"><span class="c-p">{</span>
+  <span class="c-k">"name"</span>: <span class="c-s">"Raphael Omotosho"</span>,
+  <span class="c-k">"role"</span>: <span class="c-s">"Software Engineer"</span>,
+  <span class="c-k">"focus"</span>: [
+    <span class="c-s">"systems design"</span>,
+    <span class="c-s">"solutions architecture"</span>,
+    <span class="c-s">"reliable software"</span>
+  ],
+  <span class="c-k">"github"</span>: <span class="c-s">"romotosho10"</span>,
+  <span class="c-k">"email"</span>: <span class="c-s">"romotosho10@gmail.com"</span>,
+  <span class="c-k">"currently"</span>: <span class="c-s">"turning ideas into shipped systems"</span>,
+  <span class="c-k">"status"</span>: <span class="c-n">"open_to_opportunities"</span>
+<span class="c-p">}</span></pre>
+          </div>
+
+          <div class="about-copy reveal">
+            <p>
+              I work across the whole stack of a product: React and Next.js interfaces,
+              FastAPI and TypeScript services, Redis queues, PostgreSQL schemas, Kafka
+              streams and containers. More than the tools, I care about how the pieces
+              fit together — where state lives, what happens when a dependency fails,
+              and how the system behaves on its worst day.
+            </p>
+            <p>
+              My projects follow that thread. <strong>LID</strong> catches silent
+              business-rule drift with a deliberate offline/online split.
+              <strong>EARL AI</strong> answers clinical questions offline in 1&nbsp;ms
+              from a knowledge graph instead of guessing. <strong>Geodetic Store</strong> takes real
+              payments through a signed webhook pipeline. And the
+              <strong>paystream</strong> labs measure a multi-region Kafka design
+              instead of just drawing it.
+            </p>
+
+            <div class="stats-grid" id="statsGrid">
+              <div class="stat-card">
+                <span class="stat-num" data-count="10">0</span>
+                <span class="stat-lbl">repos owned</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-num" data-count="138">0</span>
+                <span class="stat-lbl">commits since 2024</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-num" data-count="11">0</span>
+                <span class="stat-lbl">repos contributed to</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-num" data-count="5" data-suffix="+">0</span>
+                <span class="stat-lbl">languages in use</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="principles">
+          <article class="principle reveal">
+            <span class="p-idx">01</span>
+            <h3>Reliable by design</h3>
+            <p>If a step can fail, it gets a retry, a queue, or a fallback. The goal is simple: the system stays up and nobody gets paged at 3 AM.</p>
+          </article>
+          <article class="principle reveal">
+            <span class="p-idx">02</span>
+            <h3>Architecture before code</h3>
+            <p>I sketch boundaries, data flow and failure modes first. A clear diagram makes the code almost write itself.</p>
+          </article>
+          <article class="principle reveal">
+            <span class="p-idx">03</span>
+            <h3>Ship it end to end</h3>
+            <p>UI, API, queue, database and deploy — I build the whole path and test it with real traffic and real load.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <section id="expertise">
-        <div class="section-container">
-            <div class="section-header">
-                <h2 class="section-title">Technical <span>/</span> Expertise</h2>
-                <span class="section-meta">Stacked by Competency Level</span>
-            </div>
-            
-            <div class="skills-container">
-                <!-- Enterprise Backend -->
-                <div class="skill-tier">
-                    <div class="skill-header">
-                        <div class="skill-title-group">
-                            <div class="skill-icon">🏗️</div>
-                            <div>
-                                <div class="skill-title">Enterprise Backend & Architecture</div>
-                                <div class="skill-subtitle">Core competency — Production-grade systems</div>
-                            </div>
-                        </div>
-                        <span class="skill-level">Expert</span>
-                    </div>
-                    <div class="skill-body">
-                        <div class="skill-category">
-                            <div class="skill-cat-title">Languages & Frameworks</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Go</span>
-                                <span class="skill-tag">Rust</span>
-                                <span class="skill-tag">Node.js</span>
-                                <span class="skill-tag">Python</span>
-                                <span class="skill-tag">gRPC</span>
-                                <span class="skill-tag">GraphQL</span>
-                                <span class="skill-tag">REST APIs</span>
-                                <span class="skill-tag">WebSockets</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <div class="skill-cat-title">Data & Messaging</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">PostgreSQL</span>
-                                <span class="skill-tag">MongoDB</span>
-                                <span class="skill-tag">Redis</span>
-                                <span class="skill-tag">Kafka</span>
-                                <span class="skill-tag">RabbitMQ</span>
-                                <span class="skill-tag">Elasticsearch</span>
-                                <span class="skill-tag">ClickHouse</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <div class="skill-cat-title">Enterprise Patterns</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag enterprise">Microservices</span>
-                                <span class="skill-tag enterprise">Event Sourcing</span>
-                                <span class="skill-tag enterprise">CQRS</span>
-                                <span class="skill-tag enterprise">Saga Pattern</span>
-                                <span class="skill-tag enterprise">Circuit Breaker</span>
-                                <span class="skill-tag enterprise">Rate Limiting</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Systems & Infrastructure -->
-                <div class="skill-tier">
-                    <div class="skill-header">
-                        <div class="skill-title-group">
-                            <div class="skill-icon">⚙️</div>
-                            <div>
-                                <div class="skill-title">Systems Administration & DevOps</div>
-                                <div class="skill-subtitle">Infrastructure as code — Automated operations</div>
-                            </div>
-                        </div>
-                        <span class="skill-level">Advanced</span>
-                    </div>
-                    <div class="skill-body">
-                        <div class="skill-category">
-                            <div class="skill-cat-title">Cloud & Virtualization</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">AWS</span>
-                                <span class="skill-tag">GCP</span>
-                                <span class="skill-tag">Kubernetes</span>
-                                <span class="skill-tag">Docker</span>
-                                <span class="skill-tag">Terraform</span>
-                                <span class="skill-tag">Pulumi</span>
-                                <span class="skill-tag">VMware</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <div class="skill-cat-title">CI/CD & Automation</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">GitHub Actions</span>
-                                <span class="skill-tag">GitLab CI</span>
-                                <span class="skill-tag">Jenkins</span>
-                                <span class="skill-tag">ArgoCD</span>
-                                <span class="skill-tag">Ansible</span>
-                                <span class="skill-tag">Puppet</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <div class="skill-cat-title">Monitoring & Security</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">Prometheus</span>
-                                <span class="skill-tag">Grafana</span>
-                                <span class="skill-tag">Datadog</span>
-                                <span class="skill-tag">ELK Stack</span>
-                                <span class="skill-tag">Vault</span>
-                                <span class="skill-tag">OIDC/OAuth2</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Core Software Engineering -->
-                <div class="skill-tier">
-                    <div class="skill-header">
-                        <div class="skill-title-group">
-                            <div class="skill-icon">🔧</div>
-                            <div>
-                                <div class="skill-title">Core Software Engineering</div>
-                                <div class="skill-subtitle">Fundamentals — Algorithms to deployment</div>
-                            </div>
-                        </div>
-                        <span class="skill-level">Expert</span>
-                    </div>
-                    <div class="skill-body">
-                        <div class="skill-category">
-                            <div class="skill-cat-title">Computer Science</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">System Design</span>
-                                <span class="skill-tag">Distributed Systems</span>
-                                <span class="skill-tag">Concurrency</span>
-                                <span class="skill-tag">Networking</span>
-                                <span class="skill-tag">Database Internals</span>
-                                <span class="skill-tag">Operating Systems</span>
-                            </div>
-                        </div>
-                        <div class="skill-category">
-                            <div class="skill-cat-title">Engineering Practices</div>
-                            <div class="skill-tags">
-                                <span class="skill-tag">TDD</span>
-                                <span class="skill-tag">Clean Architecture</span>
-                                <span class="skill-tag">DDD</span>
-                                <span class="skill-tag">Agile/Scrum</span>
-                                <span class="skill-tag">Technical Writing</span>
-                                <span class="skill-tag">Code Review</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Frontend -->
-                <div class="skill-tier">
-                    <div class="skill-header">
-                        <div class="skill-title-group">
-                            <div class="skill-icon">🎨</div>
-                            <div>
-                                <div class="skill-title">Frontend Engineering</div>
-                                <div class="skill-subtitle">Performance-focused interfaces</div>
-                            </div>
-                        </div>
-                        <span class="skill-level">Proficient</span>
-                    </div>
-                    <div class="skill-body">
-                        <div class="skill-tags">
-                            <span class="skill-tag">React</span>
-                            <span class="skill-tag">Next.js</span>
-                            <span class="skill-tag">TypeScript</span>
-                            <span class="skill-tag">Tailwind CSS</span>
-                            <span class="skill-tag">WebAssembly</span>
-                            <span class="skill-tag">Performance Optimization</span>
-                            <span class="skill-tag">Accessibility</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Currently Learning -->
-                <div class="skill-tier learning-tier">
-                    <div class="skill-header">
-                        <div class="skill-title-group">
-                            <div class="skill-icon" style="color: var(--gold);">🚀</div>
-                            <div>
-                                <div class="skill-title">Currently Learning</div>
-                                <div class="skill-subtitle">Expanding into emerging technologies</div>
-                            </div>
-                        </div>
-                        <span class="skill-level" style="color: var(--gold); border-color: var(--gold);">In Progress</span>
-                    </div>
-                    <div class="skill-body">
-                        <div class="skill-tags">
-                            <span class="skill-tag" style="border-color: var(--gold); color: var(--gold);">Machine Learning Ops (MLOps)</span>
-                            <span class="skill-tag" style="border-color: var(--gold); color: var(--gold);">Web3 & Smart Contracts</span>
-                            <span class="skill-tag" style="border-color: var(--gold); color: var(--gold);">eBPF & Kernel Programming</span>
-                            <span class="skill-tag" style="border-color: var(--gold); color: var(--gold);">FinTech & High-Frequency Trading</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <!-- ============ STACK ============ -->
+    <section class="section section-alt" id="stack">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-cmd">$ tree ./capabilities</span>
+          <h2>The stack, <em>earned</em> through shipped work.</h2>
+          <p class="sec-sub">Every tool below shows up in a repo you can open on this page. No filler, no logos I have only seen in a tutorial.</p>
         </div>
+        <div class="stack-grid" id="stackGrid"></div>
+      </div>
     </section>
 
-    <section class="projects" id="work">
-        <div class="section-container">
-            <div class="section-header">
-                <h2 class="section-title">Enterprise <span>/</span> Projects</h2>
-                <span class="section-meta">Architecture • Scale • Reliability</span>
-            </div>
-            <div class="project-grid">
-                <article class="project-card">
-                    <div class="project-header">
-                        <span class="project-type">Distributed Systems</span>
-                        <span class="project-year">2025</span>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Multi-Region Payment Platform</h3>
-                        <p class="project-desc">Architected event-driven payment processing system handling $50M+ monthly transaction volume across 3 geographic regions with automatic failover and ACID compliance.</p>
-                        <div class="project-impact">
-                            <div class="impact-item">
-                                <span class="impact-value">99.99%</span>
-                                <span class="impact-label">Availability</span>
-                            </div>
-                            <div class="impact-item">
-                                <span class="impact-value"><50ms</span>
-                                <span class="impact-label">P95 Latency</span>
-                            </div>
-                            <div class="impact-item">
-                                <span class="impact-value">Zero</span>
-                                <span class="impact-label">Data Loss</span>
-                            </div>
-                        </div>
-                        <div class="project-tech">
-                            <span class="tech-tag">Go</span>
-                            <span class="tech-tag">Kafka</span>
-                            <span class="tech-tag">PostgreSQL</span>
-                            <span class="tech-tag">Kubernetes</span>
-                            <span class="tech-tag">Terraform</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-header">
-                        <span class="project-type">Platform Engineering</span>
-                        <span class="project-year">2024</span>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Internal Developer Platform</h3>
-                        <p class="project-desc">Built self-service infrastructure platform enabling 50+ developers to deploy microservices with automated CI/CD, monitoring, and security compliance.</p>
-                        <div class="project-impact">
-                            <div class="impact-item">
-                                <span class="impact-value">80%</span>
-                                <span class="impact-label">Deploy Time ↓</span>
-                            </div>
-                            <div class="impact-item">
-                                <span class="impact-value">100%</span>
-                                <span class="impact-label">Compliance</span>
-                            </div>
-                            <div class="impact-item">
-                                <span class="impact-value">24/7</span>
-                                <span class="impact-label">Auto-Healing</span>
-                            </div>
-                        </div>
-                        <div class="project-tech">
-                            <span class="tech-tag">Kubernetes</span>
-                            <span class="tech-tag">ArgoCD</span>
-                            <span class="tech-tag">Vault</span>
-                            <span class="tech-tag">Prometheus</span>
-                            <span class="tech-tag">Backstage</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-header">
-                        <span class="project-type">System Administration</span>
-                        <span class="project-year">2024</span>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Zero-Trust Security Infrastructure</h3>
-                        <p class="project-desc">Implemented organization-wide zero-trust network with identity-aware proxies, mTLS everywhere, and automated threat detection and response.</p>
-                        <div class="project-impact">
-                            <div class="impact-item">
-                                <span class="impact-value">-95%</span>
-                                <span class="impact-label">Attack Surface</span>
-                            </div>
-                            <div class="impact-item">
-                                <span class="impact-value"><1min</span>
-                                <span class="impact-label">Threat Response</span>
-                            </div>
-                            <div class="impact-item">
-                                <span class="impact-value">SOC2</span>
-                                <span class="impact-label">Compliant</span>
-                            </div>
-                        </div>
-                        <div class="project-tech">
-                            <span class="tech-tag">Istio</span>
-                            <span class="tech-tag">Vault</span>
-                            <span class="tech-tag">Falco</span>
-                            <span class="tech-tag">OpenPolicyAgent</span>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-header">
-                        <span class="project-type">Data Engineering</span>
-                        <span class="project-year">2024</span>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Real-Time Analytics Pipeline</h3>
-                        <p class="project-desc">Designed stream processing architecture ingesting 100K+ events/second with sub-second query latency for business intelligence dashboards.</p>
-                        <div class="project-impact">
-                            <div class="impact-item">
-                                <span class="impact-value">100K+</span>
-                                <span class="impact-label">Events/Sec</span>
-                            </div>
-                            <div class="impact-item">
-                                <span class="impact-value"><1s</span>
-                                <span class="impact-label">Query Latency</span>
-                            </div>
-                            <div class="impact-item">
-                                <span class="impact-value">$200K</span>
-                                <span class="impact-label">Cost Saved/Yr</span>
-                            </div>
-                        </div>
-                        <div class="project-tech">
-                            <span class="tech-tag">Kafka</span>
-                            <span class="tech-tag">Flink</span>
-                            <span class="tech-tag">ClickHouse</span>
-                            <span class="tech-tag">Grafana</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
+    <!-- ============ REPOS ============ -->
+    <section class="section" id="repos">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-cmd">$ ls -la ./repos --sort=impact</span>
+          <h2>Every repo in my GitHub.<br /><em>Open, inspect, click through.</em></h2>
+          <p class="sec-sub">Ten repos I own, plus one team project I contributed to. Select <code>inspect</code> on any card to read the architecture notes.</p>
         </div>
+
+        <div class="repo-toolbar reveal">
+          <div class="filters" id="repoFilters" role="group" aria-label="Filter repositories"></div>
+          <label class="repo-search">
+            <span class="rs-prompt">$ grep</span>
+            <input id="repoSearch" type="search" placeholder="filter by name, stack or topic…" aria-label="Search repositories" autocomplete="off" />
+          </label>
+        </div>
+        <div class="repo-meta" id="repoMeta" aria-live="polite"></div>
+        <div class="repo-grid" id="repoGrid"></div>
+      </div>
     </section>
 
-    <section id="contact">
-        <div class="section-container">
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <h2>Let's architect your next <span>platform</span>.</h2>
-                    <p>I'm currently available for senior engineering roles, consulting engagements, and advisory positions. If you're building mission-critical infrastructure, I'd love to discuss how I can help.</p>
-                    <div class="contact-email">
-                        <a href="mailto:romotosho10@gmail.com">romotosho10@gmail.com</a>
-                    </div>
-                    <div class="contact-actions">
-                        <a href="resume.pdf" class="contact-btn primary" download>
-                            ↓ Download Resume
-                        </a>
-                        <a href="#" class="contact-btn secondary">
-                            [ view_github ]
-                        </a>
-                    </div>
+    <!-- ============ DESIGN ============ -->
+    <section class="section section-alt" id="design">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-cmd">$ ./design-review --case-studies</span>
+          <h2>How I design <em>systems</em>.</h2>
+          <p class="sec-sub">Three real architectures from my repos — the flow, the decisions, and the trade-offs behind them. Pick a case study.</p>
+        </div>
+        <div class="case-tabs reveal" id="caseTabs" role="tablist" aria-label="Case studies"></div>
+        <div class="case-panel reveal" id="casePanel" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="sec-cmd">$ ssh visitor@raphael.dev</span>
+          <h2>Have a system that needs to stay up <em>at 3 AM</em>?</h2>
+          <p class="sec-sub">I am open to engineering roles, internships, collaborations and conversations about systems design. The terminal is always on.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="term contact-term reveal">
+            <div class="term-bar">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-title">contact.log</span>
+            </div>
+            <div class="contact-lines">
+              <p><span class="c-p">$</span> ssh visitor@raphael.dev</p>
+              <p><span class="c-ok">✓</span> connection established <span class="c-dim">(0.03s · encrypted)</span></p>
+              <p><span class="c-p">$</span> cat channels.env</p>
+              <p><span class="c-k">EMAIL</span>=<a href="mailto:romotosho10@gmail.com">romotosho10@gmail.com</a></p>
+              <p><span class="c-k">GITHUB</span>=<a href="https://github.com/romotosho10" target="_blank" rel="noopener">github.com/romotosho10</a></p>
+              <p><span class="c-k">REPLY_TIME</span>=<span class="c-s">"usually within a day"</span></p>
+              <p><span class="c-p">$</span> <span class="caret" aria-hidden="true"></span></p>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href="mailto:romotosho10@gmail.com">Send an email <span aria-hidden="true">→</span></a>
+              <button class="btn btn-ghost" id="copyEmail" type="button" data-email="romotosho10@gmail.com">Copy email</button>
+              <a class="btn btn-ghost" href="https://github.com/romotosho10" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-side reveal">
+            <div class="term">
+              <div class="term-bar">
+                <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="term-title">uptime --me</span>
+              </div>
+              <div class="uptime-body">
+                <div class="uptime-row">
+                  <span>open to work</span><span class="u-bar"><i style="--w:100%"></i></span><span class="c-ok">100%</span>
                 </div>
-                <div class="contact-visual"></div>
+                <div class="uptime-row">
+                  <span>systems curiosity</span><span class="u-bar"><i style="--w:98%"></i></span><span class="c-ok">98%</span>
+                </div>
+                <div class="uptime-row">
+                  <span>coffee reserve</span><span class="u-bar amber"><i style="--w:42%"></i></span><span class="c-warn">42%</span>
+                </div>
+                <p class="uptime-note c-dim">No ticket needed. Just send a message.</p>
+              </div>
             </div>
+          </div>
         </div>
+      </div>
     </section>
+  </main>
 
-    <footer>
-        <div class="footer-content">
-            <span>© 2025 Raphael Omotosho — Systems Architect</span>
-            <div class="footer-links">
-                <a href="resume.pdf" download>Resume</a>
-                <a href="#">GitHub</a>
-                <a href="#">Email</a>
-            </div>
-        </div>
-    </footer>
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <span><span class="c-ok">exit 0</span> · © <span id="year">2026</span> Raphael Omotosho</span>
+      <span class="c-dim">built with HTML, CSS and JavaScript · no framework · deployed on Vercel</span>
+      <span class="c-dim"><span class="prompt-glyph">&gt;</span> press <kbd>/</kbd> or <kbd>⌘K</kbd> anywhere</span>
+    </div>
+  </footer>
+
+  <!-- Floating palette opener -->
+  <button class="fab" id="fab" type="button" aria-label="Open command palette" title="Open terminal (⌘K or /)">
+    <span>&gt;_</span>
+  </button>
+
+  <!-- Command palette -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-backdrop" data-close-palette></div>
+    <div class="term palette-term" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="term-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title">raspberry — command palette</span>
+        <button class="term-x" type="button" data-close-palette aria-label="Close command palette">esc</button>
+      </div>
+      <div class="term-body" id="palOut" role="log" aria-live="polite" aria-label="Palette output"></div>
+      <form class="term-form" id="palForm" autocomplete="off" spellcheck="false">
+        <span class="prompt">visitor@raphael<span class="psep">:~$</span></span>
+        <input id="palInput" type="text" name="command" autocomplete="off" autocapitalize="off" spellcheck="false"
+               aria-label="Command palette input" placeholder="help · ls repos · open geodetic · cd design" />
+      </form>
+    </div>
+  </div>
+
+  <!-- Repo inspect modal -->
+  <dialog class="repo-modal" id="repoModal" aria-labelledby="modalTitle">
+    <div class="modal-shell">
+      <div class="term-bar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="term-title" id="modalBarTitle">inspect</span>
+        <button class="term-x" type="button" id="modalClose" aria-label="Close details">esc</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">This portfolio uses JavaScript for the terminal and the live diagrams. The repos live at <a href="https://github.com/romotosho10">github.com/romotosho10</a>.</div>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
